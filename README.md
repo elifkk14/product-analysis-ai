@@ -1,4 +1,4 @@
-# 📌 Product Content Analysis AI
+# Product Content Analysis AI
 
 Scan a product's barcode, or paste its ingredient list, and get each ingredient classified as
 **safe or harmful** with an overall toxicity level.
@@ -8,7 +8,7 @@ Scan a product's barcode, or paste its ingredient list, and get each ingredient 
 
 ---
 
-## 🎯 Features
+## Features
 
 - **LLM labelling pipeline:** ingredient lists from OpenFoodFacts and OpenBeautyFacts are
   labelled safe or harmful by a local Mistral model on Ollama, which must answer in a fixed JSON
@@ -22,7 +22,7 @@ Scan a product's barcode, or paste its ingredient list, and get each ingredient 
 
 ---
 
-## 🖼️ Screenshots
+## Screenshots
 <img width="1489" alt="Screenshot 2025-03-25 at 21 58 50" src="https://github.com/user-attachments/assets/b70af428-f60e-4969-beea-5b1d0f842d1e" />
 <img width="1496" alt="Screenshot 2025-03-25 at 21 59 47" src="https://github.com/user-attachments/assets/79ad9322-094a-4300-a301-d3ae37586b72" />
 
@@ -38,7 +38,7 @@ Scan a product's barcode, or paste its ingredient list, and get each ingredient 
 
 ---
 
-## 🧭 How It Works
+## How It Works
 
 ```
 OpenFoodFacts / OpenBeautyFacts dumps
@@ -64,7 +64,7 @@ FastAPI backend (/analyze)  ──►  Next.js frontend
 ### Labeling pipeline
 - Cleans the data (removes duplicates and very short ingredient texts) and builds a balanced sample of food and cosmetic products.
 - Detects non-English ingredient lists and translates them.
-- Sends ingredient lists to a local **Mistral** model served by **Ollama** and validates each JSON answer against a schema, with retries.
+- Sends ingredient lists to a local **Mistral** model served by **Ollama** and validates each JSON answer against a schema. An invalid answer is recorded as an error, not retried.
 - Saves progress to a **checkpoint** file so long runs can resume where they stopped.
 
 ### API (`backend/main.py`)
@@ -73,7 +73,7 @@ FastAPI backend (/analyze)  ──►  Next.js frontend
 
 ---
 
-## 📦 Installation
+## Installation
 
 ### 1. Clone the repository
 
@@ -136,7 +136,7 @@ NEXT_PUBLIC_API_URL=http://your-backend-host:8000
 
 ---
 
-## 🔌 API Usage
+## API Usage
 
 **Request**
 
@@ -164,7 +164,7 @@ Ingredients are expected as a comma-separated list (`"ing1, ing2, ing3"`).
 
 ---
 
-## 🔄 Rebuilding the Dataset (optional)
+## Rebuilding the Dataset (optional)
 
 ```bash
 cd backend/ai-analysis
@@ -182,6 +182,6 @@ python optimized_pre_train.py
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the [MIT License](LICENSE).
